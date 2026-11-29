@@ -1,0 +1,11 @@
+# Machine-specific context, must never be committed
+client-context.md
+*.local.md
+
+# Claude Code local files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
