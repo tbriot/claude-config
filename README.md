@@ -18,10 +18,33 @@ user/                    Mirror of ~/.claude/ (user-level configuration)
 
 ## Installation
 
+### Linux, macOS, WSL
+
 ```sh
 git clone https://github.com/tbriot/claude-config.git
 ln -sf "$PWD/claude-config/user/CLAUDE.md" ~/.claude/CLAUDE.md
 ```
+
+### Windows (Git Bash)
+
+Do not use a symlink: in Git Bash, `ln -s` silently copies the file by default, and native symlinks require Developer Mode or admin rights. A copied `CLAUDE.md` would look for its sections in `~/.claude/sections/` and load none of them, without any error.
+
+Instead, make `~/.claude/CLAUDE.md` a one-line relay file that imports the repository's entry point. Imports in `user/CLAUDE.md` then resolve relative to its real location.
+
+```sh
+cd ~ && git clone https://github.com/tbriot/claude-config.git
+[ -f ~/.claude/CLAUDE.md ] && cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak
+mkdir -p ~/.claude
+echo '@~/claude-config/user/CLAUDE.md' > ~/.claude/CLAUDE.md
+```
+
+If the sections do not load, replace `~` with the full path, e.g. `@C:/Users/<user>/claude-config/user/CLAUDE.md`.
+
+### Verification
+
+Start a new Claude Code session and run `/memory`: the six sections must appear under "User instructions".
+
+To update, run `git pull` in the repository.
 
 ## Machine-specific context
 
